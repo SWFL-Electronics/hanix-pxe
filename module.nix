@@ -53,6 +53,7 @@ in {
 
     services.dnsmasq = {
       enable = true;
+      resolveLocalQueries = false;
       settings = {
         port = 0;
         enable-tftp = true;
