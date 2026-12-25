@@ -57,6 +57,7 @@ in {
         port = 0;
         enable-tftp = true;
         tftp-root = "/etc/hanix/pxe/tftp";
+        tftp-port-range = "40000,40100";
       } // lib.optionalAttrs settings.dhcpEnable {
         interface = [ settings.interface ];
         bind-interfaces = true;
@@ -90,6 +91,6 @@ in {
       };
     };
     networking.firewall.allowedTCPPorts = [ settings.port ];
-    networking.firewall.allowedUDPPorts = [ 69 ] ++ lib.optionals settings.dhcpEnable [ 67 68 ];
+    networking.firewall.allowedUDPPorts = lib.optionals settings.dhcpEnable [ 67 68 ];
   };
 }
