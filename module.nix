@@ -53,19 +53,17 @@ in {
 
     services.dnsmasq = {
       enable = true;
-      extraConfig = ''
-        port=0
-        enable-tftp
-        tftp-root=/etc/hanix/pxe/tftp
-        ${lib.optionalString settings.dhcpEnable ''
-          interface=${settings.interface}
-          bind-interfaces
-          log-dhcp
-          dhcp-match=set:efi64,option:client-arch,7
-          dhcp-boot=tag:efi64,ipxe.efi
-          dhcp-boot=undionly.kpxe
-        ''}
-      '';
+      settings = {
+        port = 0;
+        enable-tftp = true;
+        tftp-root = "/etc/hanix/pxe/tftp";
+      } // lib.optionalAttrs settings.dhcpEnable {
+        interface = [ settings.interface ];
+        bind-interfaces = true;
+        log-dhcp = true;
+        dhcp-match = [ "set:efi64,option:client-arch,7" ];
+        dhcp-boot = [ "tag:efi64,ipxe.efi" "undionly.kpxe" ];
+      };
     };
 
     users.groups.pxe = { };
